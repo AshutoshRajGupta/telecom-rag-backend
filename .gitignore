@@ -15,8 +15,7 @@ env/
 .env
 .env.local
 
-# ChromaDB
-chroma_store/
+
 
 # Node Modules
 node_modules/
