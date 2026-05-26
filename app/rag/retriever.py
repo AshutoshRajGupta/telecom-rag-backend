@@ -2,12 +2,12 @@ from langchain_core.runnables import RunnableLambda
 from langchain_core.documents import Document
 
 from app.rag.vectorstore import (
-    faq_store,
-    tickets_store,
-    guides_store,
+    get_faq_store,
+    get_tickets_store,
+    get_guides_store,
 )
 
-faq_retriever = faq_store.as_retriever(
+faq_retriever = get_faq_store.as_retriever(
     search_type="similarity_score_threshold",
     search_kwargs={
         "score_threshold": 0.3,
@@ -15,7 +15,7 @@ faq_retriever = faq_store.as_retriever(
     }
 )
 
-tickets_retriever = tickets_store.as_retriever(
+tickets_retriever = get_tickets_store.as_retriever(
     search_type="similarity_score_threshold",
     search_kwargs={
         "score_threshold": 0.3,
@@ -23,7 +23,7 @@ tickets_retriever = tickets_store.as_retriever(
     }
 )
 
-guides_retriever = guides_store.as_retriever(
+guides_retriever = get_guides_store.as_retriever(
     search_type="similarity_score_threshold",
     search_kwargs={
         "score_threshold": 0.3,
